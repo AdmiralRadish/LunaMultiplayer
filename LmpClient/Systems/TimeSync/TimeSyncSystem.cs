@@ -1,4 +1,5 @@
 ﻿using LmpClient.Base;
+using LmpClient.Diagnostics;
 using LmpClient.Events;
 using LmpClient.Extensions;
 using LmpClient.Systems.Lock;
@@ -222,7 +223,17 @@ namespace LmpClient.Systems.TimeSync
 
                 foreach (var vessel in vesselsToUpdate)
                 {
-                    vessel.AdvanceShipPosition(targetTick);
+                    SoiTimeSyncDiagnostics.Trace(vessel, targetTick, "before-advance");
+                    var advanced = false;
+                    try
+                    {
+                        vessel.AdvanceShipPosition(targetTick);
+                        advanced = true;
+                    }
+                    finally
+                    {
+                        SoiTimeSyncDiagnostics.Trace(vessel, targetTick, advanced ? "after-advance" : "advance-threw");
+                    }
                 }
             }
 
