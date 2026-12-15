@@ -175,6 +175,7 @@
     <Compile Include="Harmony\FlightResultsDialog_SetupGUI.cs" />
     <Compile Include="Harmony\CollisionEnhancer_FixedUpdate.cs" />
     <Compile Include="Harmony\OrbitDriver_TrackRigidbody.cs" />
+    <Compile Include="Harmony\OrbitDriver_OnRailsSOITransition.cs" />
     <Compile Include="Harmony\OrbitDriver_UpdateFromParameters.cs" />
     <Compile Include="Harmony\OrbitDriver_UpdateOrbit.cs" />
     <Compile Include="Harmony\OrbitRendererBase_OnUpdateCaption.cs" />
@@ -418,6 +419,8 @@
     <Compile Include="Systems\VesselPositionSys\PositionUpdateQueue.cs" />
     <Compile Include="Systems\VesselPositionSys\VesselPositionMessageHandler.cs" />
     <Compile Include="Systems\VesselPositionSys\CanonicalOrbitTracker.cs" />
+    <Compile Include="Systems\VesselPositionSys\SoiCrossingValidator.cs" />
+    <Compile Include="Systems\VesselPositionSys\SoiEscapeTime.cs" />
     <Compile Include="Systems\VesselPositionSys\VesselPositionMessageSender.cs" />
     <Compile Include="Systems\VesselPositionSys\VesselPositionSystem.cs" />
     <Compile Include="Systems\VesselPositionSys\VesselPositionUpdate.cs" />
@@ -531,6 +534,7 @@
     <Compile Include="Systems\Warp\WarpMessageSender.cs" />
     <Compile Include="Systems\Warp\WarpStructures.cs" />
     <Compile Include="Diagnostics\TsLoadProfiler.cs" />
+    <Compile Include="Diagnostics\SoiTimeSyncDiagnostics.cs" />
     <Compile Include="Diagnostics\VesselSyncDiagnostics.cs" />
     <Compile Include="Utilities\CommonUtil.cs" />
     <Compile Include="Extensions\ConfigNodeSerializer.cs" />
